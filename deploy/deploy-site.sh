@@ -14,6 +14,7 @@ scp "$SRC/index.html" \
     "$SRC/Header image.png" \
     "$SRC/medilens-logo.png" \
     "$SRC/miculpelerin-logo.png" \
+    "$SRC/impreunacucerim-logo.png" \
     "$SRC/smilevillage-logo.png" \
     "$VPS:/var/www/softlightapps/"
 
