@@ -13,6 +13,7 @@ scp "$SRC/index.html" \
     "$SRC/developer icon.png" \
     "$SRC/Header image.png" \
     "$SRC/medilens-logo.png" \
+    "$SRC/miculpelerin-logo.png" \
     "$SRC/smilevillage-logo.png" \
     "$VPS:/var/www/softlightapps/"
 

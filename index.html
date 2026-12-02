@@ -6,7 +6,7 @@
   Design system: "Editorial Empathy" (shared with medilens-web)
   ============================================================
 
-  - Hosted on GitHub Pages; app-ads.txt must stay reachable at /app-ads.txt
+  - Served by Caddy from /var/www/softlightapps on the VPS; app-ads.txt must stay reachable at /app-ads.txt
   - Language: localStorage "lang" -> browser language -> geo lookup (RO -> Romanian)
   - Theme: localStorage "theme" -> prefers-color-scheme, toggled via data-theme
   ============================================================
@@ -146,10 +146,10 @@
         <img src="medilens-logo.png" alt="MediLens app icon" class="app-logo" />
         <div class="app-info">
           <h3 class="app-name">MediLens</h3>
-          <span class="app-badge"><span class="dot"></span><span data-i18n="apps.medilens.badge">Available on Android</span></span>
+          <span class="app-badge"><span class="dot"></span><span data-i18n="apps.medilens.badge">Available on Android &amp; iOS</span></span>
           <p class="app-description" data-i18n="apps.medilens.body">
-            MediLens is a medication scanner and reminder app that uses advanced
-            OCR camera technology to instantly identify medicines from their labels.
+            MediLens is a medication scanner and reminder app for Android and iPhone that
+            uses advanced OCR camera technology to instantly identify medicines from their labels.
             Supporting 6 languages and a database of 98,000+ medicines, MediLens helps
             users manage their medication schedules safely and confidently — all offline.
           </p>
@@ -173,6 +173,13 @@
               </svg>
               <span data-i18n="apps.medilens.cta">Get it on Google Play</span>
             </a>
+            <a href="https://apps.apple.com/app/medilens/id6801833712"
+               class="btn-primary btn-lg" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
+              </svg>
+              <span data-i18n="apps.medilens.ctaAppStore">Download on the App Store</span>
+            </a>
             <a href="https://medilens.softlightapps.com"
                class="btn-outline btn-lg" target="_blank" rel="noopener">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -180,6 +187,45 @@
                 <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
               </svg>
               <span data-i18n="apps.medilens.ctaWeb">Visit the MediLens website</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="app-card card-soft">
+        <img src="miculpelerin-logo.png" alt="Micul Pelerin game icon" class="app-logo" />
+        <div class="app-info">
+          <h3 class="app-name">Micul Pelerin</h3>
+          <span class="app-badge"><span class="dot"></span><span data-i18n="apps.miculpelerin.badge">On the App Store and in your browser · Android coming soon</span></span>
+          <p class="app-description" data-i18n="apps.miculpelerin.body">
+            Micul Pelerin ("The Little Pilgrim") is a free Bible game for children aged 3–6 who
+            cannot read yet. Sixty Bible stories, from Creation to the Great Commission, are played
+            step by step: the narrator tells the story and the child makes the gesture that moves it
+            on — with pictures, sounds, a warm voice and the key Bible verse spoken right when it
+            comes true.
+          </p>
+          <ul class="feature-list">
+            <li data-i18n="apps.miculpelerin.f1">📖 10 Bible stages</li>
+            <li data-i18n="apps.miculpelerin.f2">👆 60 stories played step by step</li>
+            <li data-i18n="apps.miculpelerin.f3">🗣️ No reading needed — fully voiced</li>
+            <li data-i18n="apps.miculpelerin.f4">🌍 Romanian &amp; English</li>
+            <li data-i18n="apps.miculpelerin.f5">🚫 No ads, no purchases, no data collected</li>
+            <li data-i18n="apps.miculpelerin.f6">⏰ Parental break after 30 minutes</li>
+          </ul>
+          <div class="btn-row">
+            <a href="https://apps.apple.com/app/id6816918964"
+               class="btn-primary btn-lg" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
+              </svg>
+              <span data-i18n="apps.miculpelerin.ctaAppStore">Download on the App Store</span>
+            </a>
+            <a href="https://miculpelerin.softlightapps.com"
+               class="btn-outline btn-lg" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M4 3.5v17a.8.8 0 0 0 1.2.7l14.9-8.5a.8.8 0 0 0 0-1.4L5.2 2.8A.8.8 0 0 0 4 3.5z"/>
+              </svg>
+              <span data-i18n="apps.miculpelerin.cta">Play in your browser</span>
             </a>
           </div>
         </div>
@@ -279,8 +325,8 @@
         "about.body": "SoftLight Apps is an independent mobile app studio focused on creating privacy-first, beautifully designed apps for Android and iOS. We build tools that are simple to use, work offline, and put users in control of their data. We also design and build fast, modern websites for small businesses.",
         "apps.eyebrow": "Our work",
         "apps.title": "What we've built",
-        "apps.medilens.badge": "Available on Android",
-        "apps.medilens.body": "MediLens is a medication scanner and reminder app that uses advanced OCR camera technology to instantly identify medicines from their labels. Supporting 6 languages and a database of 98,000+ medicines, MediLens helps users manage their medication schedules safely and confidently — all offline.",
+        "apps.medilens.badge": "Available on Android & iOS",
+        "apps.medilens.body": "MediLens is a medication scanner and reminder app for Android and iPhone that uses advanced OCR camera technology to instantly identify medicines from their labels. Supporting 6 languages and a database of 98,000+ medicines, MediLens helps users manage their medication schedules safely and confidently — all offline.",
         "apps.medilens.f1": "📷 OCR medicine scanner",
         "apps.medilens.f2": "💊 98,000+ medicines",
         "apps.medilens.f3": "⏰ Smart reminders",
@@ -288,8 +334,19 @@
         "apps.medilens.f5": "🔒 Privacy first",
         "apps.medilens.f6": "📴 Works offline",
         "apps.medilens.cta": "Get it on Google Play",
+        "apps.medilens.ctaAppStore": "Download on the App Store",
         "apps.medilens.ctaWeb": "Visit the MediLens website",
         "apps.medilens.tryChecker": "Try the free drug interaction checker in your browser →",
+        "apps.miculpelerin.badge": "On the App Store and in your browser · Android coming soon",
+        "apps.miculpelerin.body": "Micul Pelerin (\"The Little Pilgrim\") is a free Bible game for children aged 3–6 who cannot read yet. Sixty Bible stories, from Creation to the Great Commission, are played step by step: the narrator tells the story and the child makes the gesture that moves it on — with pictures, sounds, a warm voice and the key Bible verse spoken right when it comes true.",
+        "apps.miculpelerin.f1": "📖 10 Bible stages",
+        "apps.miculpelerin.f2": "👆 60 stories played step by step",
+        "apps.miculpelerin.f3": "🗣️ No reading needed — fully voiced",
+        "apps.miculpelerin.f4": "🌍 Romanian & English",
+        "apps.miculpelerin.f5": "🚫 No ads, no purchases, no data collected",
+        "apps.miculpelerin.f6": "⏰ Parental break after 30 minutes",
+        "apps.miculpelerin.cta": "Play in your browser",
+        "apps.miculpelerin.ctaAppStore": "Download on the App Store",
         "apps.smilevillage.badge": "Live at smilevillage.ro",
         "apps.smilevillage.body": "SmileVillage is the presentation website we designed and built for the dental practice of Dr. Roxana Dancea in Traian Vuia, Timiș. A fast single-page site that showcases the practice and its services, with a photo gallery, an interactive map, and a secure contact form for appointment requests.",
         "apps.smilevillage.f1": "🦷 Dental practice website",
@@ -327,8 +384,8 @@
         "about.body": "SoftLight Apps este un studio independent de aplicații mobile, concentrat pe crearea de aplicații frumos proiectate, care pun confidențialitatea pe primul loc, pentru Android și iOS. Construim instrumente simple de folosit, care funcționează offline și îți oferă control deplin asupra datelor tale. De asemenea, proiectăm și construim site-uri web rapide și moderne pentru mici afaceri.",
         "apps.eyebrow": "Proiectele noastre",
         "apps.title": "Ce am construit",
-        "apps.medilens.badge": "Disponibilă pe Android",
-        "apps.medilens.body": "MediLens este o aplicație de scanare a medicamentelor și mementouri, care folosește tehnologie OCR avansată pentru a identifica instantaneu medicamentele după etichetă. Cu suport pentru 6 limbi și o bază de date de peste 98.000 de medicamente, MediLens te ajută să îți gestionezi tratamentul în siguranță și cu încredere — complet offline.",
+        "apps.medilens.badge": "Disponibilă pe Android și iOS",
+        "apps.medilens.body": "MediLens este o aplicație de scanare a medicamentelor și mementouri, pentru Android și iPhone, care folosește tehnologie OCR avansată pentru a identifica instantaneu medicamentele după etichetă. Cu suport pentru 6 limbi și o bază de date de peste 98.000 de medicamente, MediLens te ajută să îți gestionezi tratamentul în siguranță și cu încredere — complet offline.",
         "apps.medilens.f1": "📷 Scaner OCR de medicamente",
         "apps.medilens.f2": "💊 Peste 98.000 de medicamente",
         "apps.medilens.f3": "⏰ Mementouri inteligente",
@@ -336,8 +393,19 @@
         "apps.medilens.f5": "🔒 Confidențialitate pe primul loc",
         "apps.medilens.f6": "📴 Funcționează offline",
         "apps.medilens.cta": "Descarcă de pe Google Play",
+        "apps.medilens.ctaAppStore": "Descarcă din App Store",
         "apps.medilens.ctaWeb": "Vizitează site-ul MediLens",
         "apps.medilens.tryChecker": "Încearcă gratuit verificatorul de interacțiuni medicamentoase în browser →",
+        "apps.miculpelerin.badge": "În App Store și în browser · în curând pe Android",
+        "apps.miculpelerin.body": "Micul Pelerin este un joc biblic gratuit pentru copiii de 3–6 ani care încă nu știu să citească. Șaizeci de întâmplări din Biblie, de la Creație până la Marea Trimitere, jucate pas cu pas: naratorul spune povestea, iar copilul face gestul care o duce mai departe — cu imagini, sunete, o voce caldă și versetul-cheie rostit chiar când se împlinește.",
+        "apps.miculpelerin.f1": "📖 10 etape biblice",
+        "apps.miculpelerin.f2": "👆 60 de întâmplări jucate pas cu pas",
+        "apps.miculpelerin.f3": "🗣️ Nu trebuie să știi să citești — totul e vorbit",
+        "apps.miculpelerin.f4": "🌍 Română și engleză",
+        "apps.miculpelerin.f5": "🚫 Fără reclame, fără cumpărături, fără date colectate",
+        "apps.miculpelerin.f6": "⏰ Pauză parentală după 30 de minute",
+        "apps.miculpelerin.cta": "Joacă în browser",
+        "apps.miculpelerin.ctaAppStore": "Descarcă din App Store",
         "apps.smilevillage.badge": "Online la smilevillage.ro",
         "apps.smilevillage.body": "SmileVillage este site-ul de prezentare pe care l-am proiectat și construit pentru cabinetul stomatologic al dr. Roxana Dancea din Traian Vuia, Timiș. Un site rapid, de tip single-page, care prezintă cabinetul și serviciile sale, cu galerie foto, hartă interactivă și un formular de contact securizat pentru cereri de programare.",
         "apps.smilevillage.f1": "🦷 Site pentru cabinet stomatologic",
