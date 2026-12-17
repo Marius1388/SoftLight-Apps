@@ -11,14 +11,16 @@ ssh "$VPS" 'cd /var/www/softlightapps && stamp=$(date +%Y%m%d%H%M) && cp index.h
 scp "$SRC/index.html" \
     "$SRC/styles.css" \
     "$SRC/app-ads.txt" \
+    "$SRC/favicon.ico" \
     "$SRC/medilens-logo.png" \
     "$SRC/miculpelerin-logo.png" \
     "$SRC/impreunacucerim-logo.png" \
     "$SRC/smilevillage-logo.png" \
     "$VPS:/var/www/softlightapps/"
 
-ssh "$VPS" 'mkdir -p /var/www/softlightapps/assets/layers'
+ssh "$VPS" 'mkdir -p /var/www/softlightapps/assets/layers /var/www/softlightapps/assets/icons'
 scp "$SRC"/assets/layers/*.webp "$VPS:/var/www/softlightapps/assets/layers/"
+scp "$SRC"/assets/icons/* "$VPS:/var/www/softlightapps/assets/icons/"
 ssh "$VPS" 'if [ "$(id -u)" = 0 ]; then chown -R deploy:deploy /var/www/softlightapps; fi'
 
 echo "Deployed. Check https://softlightapps.com"
