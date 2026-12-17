@@ -1,24 +1,12 @@
 <!DOCTYPE html>
-<!--
-  ============================================================
-  SOFTLIGHT APPS - Developer Website
-  One-page site for app-ads.txt compliance & product showcase
-  Design system: "Editorial Empathy" (shared with medilens-web)
-  ============================================================
-
-  - Served by Caddy from /var/www/softlightapps on the VPS; app-ads.txt must stay reachable at /app-ads.txt
-  - Language: localStorage "lang" -> browser language -> geo lookup (RO -> Romanian)
-  - Theme: localStorage "theme" -> prefers-color-scheme, toggled via data-theme
-  ============================================================
--->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SoftLight Apps — Thoughtful mobile apps</title>
-  <meta name="description" content="SoftLight Apps is an independent mobile app studio creating privacy-first, beautifully designed apps for Android and iOS." />
+  <title>SoftLight Apps — Independent app studio</title>
+  <meta name="description" content="SoftLight Apps is an independent studio building privacy-first, offline-capable apps for Android, iOS and the web." />
+  <meta name="theme-color" content="#ECEBF1" />
 
-  <!-- Runs before first paint so the page never flashes the wrong theme. -->
   <script>
     (function () {
       try {
@@ -35,447 +23,405 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Plus+Jakarta+Sans:wght@500..800&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/layers/cove-light.webp" media="(prefers-color-scheme: light)" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- ── Header ──────────────────────────────────────────────── -->
-  <header class="site-header">
-    <div class="container">
-      <a href="#" class="brand">
-        <img src="developer icon.png" alt="" />
-        <span>SoftLight Apps</span>
-      </a>
-      <div class="header-actions" id="header-menu">
-        <div class="menu-controls">
-          <div class="lang-switch" role="group" aria-label="Language">
-            <button type="button" data-lang="en" aria-pressed="true">EN</button>
-            <button type="button" data-lang="ro" aria-pressed="false">RO</button>
-          </div>
-          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme">
-            <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
-            <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"/>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-            </svg>
-          </button>
-        </div>
-        <a href="#contact" class="btn-primary btn-sm" data-i18n="header.contact">Contact</a>
-      </div>
-      <!-- Mobile-only hamburger; the actions above collapse into a dropdown -->
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="header-menu" aria-label="Open menu">
-        <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18"/>
-        </svg>
-      </button>
-    </div>
-  </header>
+  <div class="hero" id="top">
+    <img class="cove cove-light" src="assets/layers/cove-light.webp" alt="" />
+    <img class="cove cove-dark" src="assets/layers/cove-dark.webp" alt="" />
 
-  <!-- ── Hero ────────────────────────────────────────────────── -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <p class="eyebrow" data-i18n="hero.eyebrow">Independent app studio</p>
-        <h1>
-          <span data-i18n="hero.title1">Thoughtful apps,</span><br />
-          <span class="accent" data-i18n="hero.title2">built with care.</span>
-        </h1>
-        <p class="hero-body" data-i18n="hero.body">
-          SoftLight Apps is an independent mobile studio creating privacy-first,
-          beautifully designed apps for Android and iOS — simple to use, working
-          offline, and putting you in control of your data.
-        </p>
+    <header class="site-header">
+      <div class="container header-row">
+        <a href="#top" class="wordmark">
+          <span class="wordmark-light" aria-hidden="true"></span>
+          <span>SoftLight</span><span class="wordmark-sub">Apps</span>
+        </a>
+        <div class="header-actions" id="header-menu">
+          <nav class="header-nav" aria-label="Sections">
+            <a href="#work" data-i18n="nav.work">Work</a>
+            <a href="#studio" data-i18n="nav.studio">Studio</a>
+            <a href="#contact" data-i18n="nav.contact">Contact</a>
+          </nav>
+          <div class="menu-controls">
+            <div class="lang-switch" role="group" aria-label="Language">
+              <button type="button" data-lang="en" aria-pressed="true">EN</button>
+              <button type="button" data-lang="ro" aria-pressed="false">RO</button>
+            </div>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme">
+              <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="header-menu" aria-label="Open menu">
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="container hero-grid" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="label" data-i18n="hero.kicker">Independent app studio · Android, iOS &amp; web</p>
+        <h1 id="hero-title" data-i18n="hero.title">Software for the medicine cabinet, the bedtime story, the morning prayer and the village dentist.</h1>
+        <p class="hero-lede" data-i18n="hero.lede">We design and build privacy-first apps that work offline and keep your data on your device — and fast, quiet websites for the people around them.</p>
         <div class="hero-ctas">
-          <a href="#apps" class="btn-primary btn-lg" data-i18n="hero.ctaApps">See our work</a>
-          <a href="#contact" class="btn-outline btn-lg" data-i18n="hero.ctaContact">Get in touch</a>
-        </div>
-        <div class="trust-row">
-          <span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span data-i18n="hero.trust1">Privacy first</span>
-          </span>
-          <span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            <span data-i18n="hero.trust2">Works offline</span>
-          </span>
-          <span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-            <span data-i18n="hero.trust3">Android &amp; iOS</span>
-          </span>
+          <a href="#work" class="btn btn-ink" data-i18n="hero.ctaWork">See the work</a>
+          <a href="#contact" class="btn-text" data-i18n="hero.ctaContact">Write to us</a>
         </div>
       </div>
 
-      <div class="hero-visual">
-        <div class="glow" aria-hidden="true"></div>
-        <div class="hero-frame">
-          <img src="Header image.png" alt="SoftLight Apps artwork" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── About ───────────────────────────────────────────────── -->
-  <section id="about" class="section-alt">
-    <div class="container">
-      <p class="eyebrow" data-i18n="about.eyebrow">About</p>
-      <h2 class="section-title" data-i18n="about.title">Who we are</h2>
-      <p class="section-body" data-i18n="about.body">
-        SoftLight Apps is an independent mobile app studio focused on creating
-        privacy-first, beautifully designed apps for Android and iOS.
-        We build tools that are simple to use, work offline, and put users in
-        control of their data. We also design and build fast, modern websites
-        for small businesses.
-      </p>
-    </div>
-  </section>
-
-  <!-- ── Apps ────────────────────────────────────────────────── -->
-  <section id="apps">
-    <div class="container">
-      <p class="eyebrow" data-i18n="apps.eyebrow">Our work</p>
-      <h2 class="section-title" data-i18n="apps.title">What we've built</h2>
-
-      <div class="app-card card-soft">
-        <img src="medilens-logo.png" alt="MediLens app icon" class="app-logo" />
-        <div class="app-info">
-          <h3 class="app-name">MediLens</h3>
-          <span class="app-badge"><span class="dot"></span><span data-i18n="apps.medilens.badge">Available on Android &amp; iOS</span></span>
-          <p class="app-description" data-i18n="apps.medilens.body">
-            MediLens is a medication scanner and reminder app for Android and iPhone that
-            uses advanced OCR camera technology to instantly identify medicines from their labels.
-            Supporting 6 languages and a database of 98,000+ medicines, MediLens helps
-            users manage their medication schedules safely and confidently — all offline.
-          </p>
-          <ul class="feature-list">
-            <li data-i18n="apps.medilens.f1">📷 OCR medicine scanner</li>
-            <li data-i18n="apps.medilens.f2">💊 98,000+ medicines</li>
-            <li data-i18n="apps.medilens.f3">⏰ Smart reminders</li>
-            <li data-i18n="apps.medilens.f4">🌍 6 languages</li>
-            <li data-i18n="apps.medilens.f5">🔒 Privacy first</li>
-            <li data-i18n="apps.medilens.f6">📴 Works offline</li>
-          </ul>
-          <p class="text-link-row">
-            <a href="https://medilens.softlightapps.com/check" target="_blank" rel="noopener"
-               data-i18n="apps.medilens.tryChecker">Try the free drug interaction checker in your browser →</a>
-          </p>
-          <div class="btn-row">
-            <a href="https://play.google.com/store/apps/details?id=com.medilens.app"
-               class="btn-primary btn-lg" target="_blank" rel="noopener">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M4 3.5v17a.8.8 0 0 0 1.2.7l14.9-8.5a.8.8 0 0 0 0-1.4L5.2 2.8A.8.8 0 0 0 4 3.5z"/>
-              </svg>
-              <span data-i18n="apps.medilens.cta">Get it on Google Play</span>
-            </a>
-            <a href="https://apps.apple.com/app/medilens/id6801833712"
-               class="btn-primary btn-lg" target="_blank" rel="noopener">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
-              </svg>
-              <span data-i18n="apps.medilens.ctaAppStore">Download on the App Store</span>
-            </a>
-            <a href="https://medilens.softlightapps.com"
-               class="btn-outline btn-lg" target="_blank" rel="noopener">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-              </svg>
-              <span data-i18n="apps.medilens.ctaWeb">Visit the MediLens website</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="app-card card-soft">
-        <img src="miculpelerin-logo.png" alt="Micul Pelerin game icon" class="app-logo" />
-        <div class="app-info">
-          <h3 class="app-name">Micul Pelerin</h3>
-          <span class="app-badge"><span class="dot"></span><span data-i18n="apps.miculpelerin.badge">On the App Store and in your browser · Android coming soon</span></span>
-          <p class="app-description" data-i18n="apps.miculpelerin.body">
-            Micul Pelerin ("The Little Pilgrim") is a free Bible game for children aged 3–6 who
-            cannot read yet. Sixty Bible stories, from Creation to the Great Commission, are played
-            step by step: the narrator tells the story and the child makes the gesture that moves it
-            on — with pictures, sounds, a warm voice and the key Bible verse spoken right when it
-            comes true.
-          </p>
-          <ul class="feature-list">
-            <li data-i18n="apps.miculpelerin.f1">📖 10 Bible stages</li>
-            <li data-i18n="apps.miculpelerin.f2">👆 60 stories played step by step</li>
-            <li data-i18n="apps.miculpelerin.f3">🗣️ No reading needed — fully voiced</li>
-            <li data-i18n="apps.miculpelerin.f4">🌍 Romanian &amp; English</li>
-            <li data-i18n="apps.miculpelerin.f5">🚫 No ads, no purchases, no data collected</li>
-            <li data-i18n="apps.miculpelerin.f6">⏰ Parental break after 30 minutes</li>
-          </ul>
-          <div class="btn-row">
-            <a href="https://apps.apple.com/app/id6816918964"
-               class="btn-primary btn-lg" target="_blank" rel="noopener">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
-              </svg>
-              <span data-i18n="apps.miculpelerin.ctaAppStore">Download on the App Store</span>
-            </a>
-            <a href="https://miculpelerin.softlightapps.com"
-               class="btn-outline btn-lg" target="_blank" rel="noopener">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M4 3.5v17a.8.8 0 0 0 1.2.7l14.9-8.5a.8.8 0 0 0 0-1.4L5.2 2.8A.8.8 0 0 0 4 3.5z"/>
-              </svg>
-              <span data-i18n="apps.miculpelerin.cta">Play in your browser</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="app-card card-soft">
-        <img src="impreunacucerim-logo.png" alt="Împreună Cucerim Înălțimi logo" class="app-logo" />
-        <div class="app-info">
-          <h3 class="app-name">Împreună Cucerim Înălțimi</h3>
-          <span class="app-badge"><span class="dot"></span><span data-i18n="apps.ici.badge">Live on the web · Android &amp; iOS apps coming soon</span></span>
-          <p class="app-description" data-i18n="apps.ici.body">
-            The website and mobile app we designed and built for the Împreună Cucerim Înălțimi
-            association, which offers free Christian counseling, mentoring and coaching. People can
-            read the Bible with highlights and private notes, follow the verse of the day and Bible
-            meditation plans, send prayer requests to a mentor and support the association online.
-          </p>
-          <ul class="feature-list">
-            <li data-i18n="apps.ici.f1">📖 Bible reader in 3 translations</li>
-            <li data-i18n="apps.ici.f2">🗓️ Verse of the day &amp; meditation plans</li>
-            <li data-i18n="apps.ici.f3">🙏 Prayer requests to a mentor</li>
-            <li data-i18n="apps.ici.f4">🔔 Push reminders</li>
-            <li data-i18n="apps.ici.f5">🔒 Encrypted private notes</li>
-            <li data-i18n="apps.ici.f6">🌍 Romanian &amp; English</li>
-          </ul>
-          <a href="https://impreunacuceriminaltimi.com"
-             class="btn-primary btn-lg" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-            </svg>
-            <span data-i18n="apps.ici.cta">Visit impreunacuceriminaltimi.com</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="app-card card-soft">
-        <img src="smilevillage-logo.png" alt="SmileVillage website logo" class="app-logo" />
-        <div class="app-info">
-          <h3 class="app-name">SmileVillage</h3>
-          <span class="app-badge"><span class="dot"></span><span data-i18n="apps.smilevillage.badge">Live at smilevillage.ro</span></span>
-          <p class="app-description" data-i18n="apps.smilevillage.body">
-            SmileVillage is the presentation website we designed and built for the
-            dental practice of Dr. Roxana Dancea in Traian Vuia, Timiș. A fast
-            single-page site that showcases the practice and its services, with a
-            photo gallery, an interactive map, and a secure contact form for
-            appointment requests.
-          </p>
-          <ul class="feature-list">
-            <li data-i18n="apps.smilevillage.f1">🦷 Dental practice website</li>
-            <li data-i18n="apps.smilevillage.f2">🖼️ Photo gallery</li>
-            <li data-i18n="apps.smilevillage.f3">🗺️ Interactive map</li>
-            <li data-i18n="apps.smilevillage.f4">✉️ Secure contact form</li>
-            <li data-i18n="apps.smilevillage.f5">⚡ Fast &amp; lightweight</li>
-            <li data-i18n="apps.smilevillage.f6">📱 Responsive design</li>
-          </ul>
-          <a href="https://smilevillage.ro"
-             class="btn-primary btn-lg" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-            </svg>
-            <span data-i18n="apps.smilevillage.cta">Visit smilevillage.ro</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Contact ─────────────────────────────────────────────── -->
-  <section id="contact" class="section-alt">
-    <div class="container">
-      <div class="contact-card card-soft">
-        <img src="developer icon.png" alt="SoftLight Apps logo" class="studio-icon" />
-        <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
-        <h2 class="section-title" data-i18n="contact.title">Get in touch</h2>
-        <p class="section-body" data-i18n="contact.body">
-          Have a question, feedback, or a support request? We'd love to hear from you.
-        </p>
-        <a href="mailto:mariuscristian.bancila@gmail.com" class="btn-primary btn-lg">
-          ✉&nbsp; mariuscristian.bancila@gmail.com
+      <div class="hero-objects" aria-label="Projects" data-i18n-aria="hero.objectsLabel">
+        <a href="#medilens" class="float float-medilens" style="--depth: 0.55">
+          <img src="assets/layers/obj-medilens.webp" alt="" />
+          <span class="float-caption"><b>MediLens</b><span data-i18n="hero.capMedilens">medication scanner</span></span>
+        </a>
+        <a href="#miculpelerin" class="float float-pelerin" style="--depth: 0.9">
+          <img src="assets/layers/obj-pelerin.webp" alt="" />
+          <span class="float-caption"><b>Micul Pelerin</b><span data-i18n="hero.capPelerin">Bible game for ages 3–6</span></span>
+        </a>
+        <a href="#ici" class="float float-ici" style="--depth: 0.35">
+          <img src="assets/layers/obj-ici.webp" alt="" />
+          <span class="float-caption"><b>Împreună Cucerim Înălțimi</b><span data-i18n="hero.capIci">counseling web &amp; app</span></span>
+        </a>
+        <a href="#smilevillage" class="float float-smile" style="--depth: 0.75">
+          <img src="assets/layers/obj-smilevillage.webp" alt="" />
+          <span class="float-caption"><b>SmileVillage</b><span data-i18n="hero.capSmile">dental practice website</span></span>
         </a>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <!-- ── Footer ──────────────────────────────────────────────── -->
-  <footer>
-    <div class="container">
-      <div class="footer-brand">
-        <img src="developer icon.png" alt="" />
-        <span>© <span id="footer-year">2026</span> SoftLight Apps</span>
+  <main>
+    <section id="work" class="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="label" data-i18n="work.label">Work</p>
+          <h2 id="work-title" class="section-title" data-i18n="work.title">What we've built</h2>
+        </div>
+
+        <article class="case" id="medilens">
+          <figure class="plate" style="--depth: 0.5">
+            <img class="plate-object" src="assets/layers/obj-medilens.webp" alt="" loading="lazy" />
+            <figcaption><img class="app-icon app-icon-round" src="medilens-logo.png" alt="" />medilens.softlightapps.com</figcaption>
+          </figure>
+          <div class="case-text">
+            <p class="label" data-i18n="cases.medilens.kind">Mobile app · Android &amp; iOS</p>
+            <h3 class="case-name">MediLens</h3>
+            <p class="status"><span class="status-dot"></span><span data-i18n="cases.medilens.status">Available on Google Play and the App Store</span></p>
+            <p class="case-body" data-i18n="cases.medilens.body">A medication scanner and reminder app. Point the camera at a medicine box and on-device text recognition identifies it among 98,000+ medicines in six languages, then builds the schedule and checks it for interactions — all offline.</p>
+            <ul class="facts">
+              <li data-i18n="cases.medilens.f1">On-device OCR scanner</li>
+              <li data-i18n="cases.medilens.f2">98,000+ medicines</li>
+              <li data-i18n="cases.medilens.f3">Exact local reminders</li>
+              <li data-i18n="cases.medilens.f4">Interaction checks</li>
+              <li data-i18n="cases.medilens.f5">6 languages</li>
+              <li data-i18n="cases.medilens.f6">No account, no cloud</li>
+            </ul>
+            <div class="case-links">
+              <a href="https://play.google.com/store/apps/details?id=com.medilens.app" class="btn btn-ink" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17a.8.8 0 0 0 1.2.7l14.9-8.5a.8.8 0 0 0 0-1.4L5.2 2.8A.8.8 0 0 0 4 3.5z"/></svg>
+                Google Play
+              </a>
+              <a href="https://apps.apple.com/app/medilens/id6801833712" class="btn btn-ink" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+                App Store
+              </a>
+              <a href="https://medilens.softlightapps.com" class="btn btn-line" target="_blank" rel="noopener" data-i18n="cases.medilens.site">Website</a>
+              <a href="https://medilens.softlightapps.com/check" class="btn-text" target="_blank" rel="noopener" data-i18n="cases.medilens.checker">Free interaction checker</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case case-flip" id="miculpelerin">
+          <figure class="plate" style="--depth: 0.8">
+            <img class="plate-object" src="assets/layers/obj-pelerin.webp" alt="" loading="lazy" />
+            <figcaption><img class="app-icon" src="miculpelerin-logo.png" alt="" />miculpelerin.softlightapps.com</figcaption>
+          </figure>
+          <div class="case-text">
+            <p class="label" data-i18n="cases.pelerin.kind">Children's game · iOS &amp; web</p>
+            <h3 class="case-name">Micul Pelerin</h3>
+            <p class="status"><span class="status-dot"></span><span data-i18n="cases.pelerin.status">On the App Store and in your browser · Android coming soon</span></p>
+            <p class="case-body" data-i18n="cases.pelerin.body">A free Bible game for children aged 3–6 who cannot read yet. Sixty stories, from Creation to the Great Commission, are played step by step: the narrator tells the story and the child makes the gesture that moves it on, with the key verse spoken right when it comes true.</p>
+            <ul class="facts">
+              <li data-i18n="cases.pelerin.f1">10 Bible stages</li>
+              <li data-i18n="cases.pelerin.f2">60 stories, played step by step</li>
+              <li data-i18n="cases.pelerin.f3">Fully voiced, no reading needed</li>
+              <li data-i18n="cases.pelerin.f4">Romanian &amp; English</li>
+              <li data-i18n="cases.pelerin.f5">No ads, no purchases, no data collected</li>
+              <li data-i18n="cases.pelerin.f6">Parental break after 30 minutes</li>
+            </ul>
+            <div class="case-links">
+              <a href="https://apps.apple.com/app/id6816918964" class="btn btn-ink" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+                App Store
+              </a>
+              <a href="https://miculpelerin.softlightapps.com" class="btn btn-line" target="_blank" rel="noopener" data-i18n="cases.pelerin.play">Play in your browser</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" id="ici">
+          <figure class="plate" style="--depth: 0.4">
+            <img class="plate-object" src="assets/layers/obj-ici.webp" alt="" loading="lazy" />
+            <figcaption><img class="app-icon" src="impreunacucerim-logo.png" alt="" />impreunacuceriminaltimi.com</figcaption>
+          </figure>
+          <div class="case-text">
+            <p class="label" data-i18n="cases.ici.kind">Website &amp; mobile app · client work</p>
+            <h3 class="case-name">Împreună Cucerim Înălțimi</h3>
+            <p class="status"><span class="status-dot"></span><span data-i18n="cases.ici.status">Live on the web · Android &amp; iOS apps coming soon</span></p>
+            <p class="case-body" data-i18n="cases.ici.body">The website and app we designed and built for an association that offers free Christian counseling, mentoring and coaching. People read the Bible with highlights and private notes, follow the verse of the day and meditation plans, send prayer requests to a mentor and support the association online.</p>
+            <ul class="facts">
+              <li data-i18n="cases.ici.f1">Bible reader in 3 translations</li>
+              <li data-i18n="cases.ici.f2">Verse of the day &amp; meditation plans</li>
+              <li data-i18n="cases.ici.f3">Prayer requests to a mentor</li>
+              <li data-i18n="cases.ici.f4">Push reminders</li>
+              <li data-i18n="cases.ici.f5">Encrypted private notes</li>
+              <li data-i18n="cases.ici.f6">Romanian &amp; English</li>
+            </ul>
+            <div class="case-links">
+              <a href="https://impreunacuceriminaltimi.com" class="btn btn-line" target="_blank" rel="noopener" data-i18n="cases.ici.visit">Visit the website</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case case-flip" id="smilevillage">
+          <figure class="plate" style="--depth: 0.7">
+            <img class="plate-object" src="assets/layers/obj-smilevillage.webp" alt="" loading="lazy" />
+            <figcaption><img class="app-icon" src="smilevillage-logo.png" alt="" />smilevillage.ro</figcaption>
+          </figure>
+          <div class="case-text">
+            <p class="label" data-i18n="cases.smile.kind">Website · client work</p>
+            <h3 class="case-name">SmileVillage</h3>
+            <p class="status"><span class="status-dot"></span><span data-i18n="cases.smile.status">Live at smilevillage.ro</span></p>
+            <p class="case-body" data-i18n="cases.smile.body">The website we designed and built for Dr. Roxana Dancea's dental practice in Traian Vuia, Timiș. A fast single page that presents the practice and its services, with a photo gallery, an interactive map and a secure form for appointment requests.</p>
+            <ul class="facts">
+              <li data-i18n="cases.smile.f1">Dental practice website</li>
+              <li data-i18n="cases.smile.f2">Photo gallery</li>
+              <li data-i18n="cases.smile.f3">Interactive map</li>
+              <li data-i18n="cases.smile.f4">Secure contact form</li>
+              <li data-i18n="cases.smile.f5">Fast &amp; lightweight</li>
+              <li data-i18n="cases.smile.f6">Responsive on every screen</li>
+            </ul>
+            <div class="case-links">
+              <a href="https://smilevillage.ro" class="btn btn-line" target="_blank" rel="noopener" data-i18n="cases.smile.visit">Visit smilevillage.ro</a>
+            </div>
+          </div>
+        </article>
       </div>
-      <nav>
-        <a href="#apps" data-i18n="footer.apps">Our work</a>
-      </nav>
-      <p class="footer-tagline" data-i18n="footer.tagline">
-        Building thoughtful mobile apps that make everyday life easier.
-      </p>
+    </section>
+
+    <section id="studio" class="studio" aria-labelledby="studio-title">
+      <div class="container studio-grid">
+        <div>
+          <p class="label" data-i18n="studio.label">Studio</p>
+          <h2 id="studio-title" class="section-title" data-i18n="studio.title">Small on purpose</h2>
+        </div>
+        <div>
+          <p class="studio-statement" data-i18n="studio.body">SoftLight Apps is an independent studio. We make a few things and look after them: apps that respect the people using them, and websites for small businesses and associations that need to be found, trusted and contacted.</p>
+          <dl class="principles">
+            <div>
+              <dt data-i18n="studio.p1t">Privacy first</dt>
+              <dd data-i18n="studio.p1d">Your data stays on your device. No accounts unless a feature truly needs one.</dd>
+            </div>
+            <div>
+              <dt data-i18n="studio.p2t">Works offline</dt>
+              <dd data-i18n="studio.p2d">Databases, reminders and stories ship with the app, so they work without a signal.</dd>
+            </div>
+            <div>
+              <dt data-i18n="studio.p3t">Android, iOS &amp; web</dt>
+              <dd data-i18n="studio.p3d">One product, built natively for each place people will use it.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <img class="contact-lamp" src="assets/layers/obj-studio.webp" alt="" loading="lazy" />
+        <div>
+          <p class="label" data-i18n="contact.label">Contact</p>
+          <h2 id="contact-title" class="section-title" data-i18n="contact.title">Have a project, a question or a bug to report?</h2>
+          <p class="contact-body" data-i18n="contact.body">Tell us what you need. Every message is read by the people who build the apps.</p>
+          <a class="contact-mail" href="mailto:mariuscristian.bancila@gmail.com">mariuscristian.bancila@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© <span id="footer-year">2026</span> SoftLight Apps</span>
+      <span data-i18n="footer.tagline">Made with care, in soft light.</span>
+      <a href="#top" data-i18n="footer.top">Back to top</a>
     </div>
   </footer>
 
   <script>
-    /* ─── i18n ─────────────────────────────────────────────────
-       Language resolution (same intent as medilens-web src/i18n/detect.ts):
-         1. localStorage "lang" — the user picked a language explicitly
-         2. Browser language — Romanian browsers get Romanian instantly
-         3. Geo lookup (static hosting has no server headers) — RO → Romanian
-         4. English everywhere else */
     var I18N = {
       en: {
-        "meta.title": "SoftLight Apps — Thoughtful mobile apps",
-        "meta.description": "SoftLight Apps is an independent mobile app studio creating privacy-first, beautifully designed apps for Android and iOS.",
-        "header.contact": "Contact",
+        "meta.title": "SoftLight Apps — Independent app studio",
+        "meta.description": "SoftLight Apps is an independent studio building privacy-first, offline-capable apps for Android, iOS and the web.",
+        "nav.work": "Work",
+        "nav.studio": "Studio",
+        "nav.contact": "Contact",
         "header.openMenu": "Open menu",
         "header.closeMenu": "Close menu",
-        "hero.eyebrow": "Independent app studio",
-        "hero.title1": "Thoughtful apps,",
-        "hero.title2": "built with care.",
-        "hero.body": "SoftLight Apps is an independent mobile studio creating privacy-first, beautifully designed apps for Android and iOS — simple to use, working offline, and putting you in control of your data.",
-        "hero.ctaApps": "See our work",
-        "hero.ctaContact": "Get in touch",
-        "hero.trust1": "Privacy first",
-        "hero.trust2": "Works offline",
-        "hero.trust3": "Android & iOS",
-        "about.eyebrow": "About",
-        "about.title": "Who we are",
-        "about.body": "SoftLight Apps is an independent mobile app studio focused on creating privacy-first, beautifully designed apps for Android and iOS. We build tools that are simple to use, work offline, and put users in control of their data. We also design and build fast, modern websites for small businesses.",
-        "apps.eyebrow": "Our work",
-        "apps.title": "What we've built",
-        "apps.medilens.badge": "Available on Android & iOS",
-        "apps.medilens.body": "MediLens is a medication scanner and reminder app for Android and iPhone that uses advanced OCR camera technology to instantly identify medicines from their labels. Supporting 6 languages and a database of 98,000+ medicines, MediLens helps users manage their medication schedules safely and confidently — all offline.",
-        "apps.medilens.f1": "📷 OCR medicine scanner",
-        "apps.medilens.f2": "💊 98,000+ medicines",
-        "apps.medilens.f3": "⏰ Smart reminders",
-        "apps.medilens.f4": "🌍 6 languages",
-        "apps.medilens.f5": "🔒 Privacy first",
-        "apps.medilens.f6": "📴 Works offline",
-        "apps.medilens.cta": "Get it on Google Play",
-        "apps.medilens.ctaAppStore": "Download on the App Store",
-        "apps.medilens.ctaWeb": "Visit the MediLens website",
-        "apps.medilens.tryChecker": "Try the free drug interaction checker in your browser →",
-        "apps.miculpelerin.badge": "On the App Store and in your browser · Android coming soon",
-        "apps.miculpelerin.body": "Micul Pelerin (\"The Little Pilgrim\") is a free Bible game for children aged 3–6 who cannot read yet. Sixty Bible stories, from Creation to the Great Commission, are played step by step: the narrator tells the story and the child makes the gesture that moves it on — with pictures, sounds, a warm voice and the key Bible verse spoken right when it comes true.",
-        "apps.miculpelerin.f1": "📖 10 Bible stages",
-        "apps.miculpelerin.f2": "👆 60 stories played step by step",
-        "apps.miculpelerin.f3": "🗣️ No reading needed — fully voiced",
-        "apps.miculpelerin.f4": "🌍 Romanian & English",
-        "apps.miculpelerin.f5": "🚫 No ads, no purchases, no data collected",
-        "apps.miculpelerin.f6": "⏰ Parental break after 30 minutes",
-        "apps.miculpelerin.cta": "Play in your browser",
-        "apps.miculpelerin.ctaAppStore": "Download on the App Store",
-        "apps.ici.badge": "Live on the web · Android & iOS apps coming soon",
-        "apps.ici.body": "The website and mobile app we designed and built for the Împreună Cucerim Înălțimi association, which offers free Christian counseling, mentoring and coaching. People can read the Bible with highlights and private notes, follow the verse of the day and Bible meditation plans, send prayer requests to a mentor and support the association online.",
-        "apps.ici.f1": "📖 Bible reader in 3 translations",
-        "apps.ici.f2": "🗓️ Verse of the day & meditation plans",
-        "apps.ici.f3": "🙏 Prayer requests to a mentor",
-        "apps.ici.f4": "🔔 Push reminders",
-        "apps.ici.f5": "🔒 Encrypted private notes",
-        "apps.ici.f6": "🌍 Romanian & English",
-        "apps.ici.cta": "Visit impreunacuceriminaltimi.com",
-        "apps.smilevillage.badge": "Live at smilevillage.ro",
-        "apps.smilevillage.body": "SmileVillage is the presentation website we designed and built for the dental practice of Dr. Roxana Dancea in Traian Vuia, Timiș. A fast single-page site that showcases the practice and its services, with a photo gallery, an interactive map, and a secure contact form for appointment requests.",
-        "apps.smilevillage.f1": "🦷 Dental practice website",
-        "apps.smilevillage.f2": "🖼️ Photo gallery",
-        "apps.smilevillage.f3": "🗺️ Interactive map",
-        "apps.smilevillage.f4": "✉️ Secure contact form",
-        "apps.smilevillage.f5": "⚡ Fast & lightweight",
-        "apps.smilevillage.f6": "📱 Responsive design",
-        "apps.smilevillage.cta": "Visit smilevillage.ro",
-        "contact.eyebrow": "Contact",
-        "contact.title": "Get in touch",
-        "contact.body": "Have a question, feedback, or a support request? We'd love to hear from you.",
-        "footer.apps": "Our work",
-        "footer.tagline": "Building thoughtful mobile apps that make everyday life easier.",
+        "hero.kicker": "Independent app studio · Android, iOS & web",
+        "hero.title": "Software for the medicine cabinet, the bedtime story, the morning prayer and the village dentist.",
+        "hero.lede": "We design and build privacy-first apps that work offline and keep your data on your device — and fast, quiet websites for the people around them.",
+        "hero.ctaWork": "See the work",
+        "hero.ctaContact": "Write to us",
+        "hero.objectsLabel": "Projects",
+        "hero.capMedilens": "medication scanner",
+        "hero.capPelerin": "Bible game for ages 3–6",
+        "hero.capIci": "counseling web & app",
+        "hero.capSmile": "dental practice website",
+        "work.label": "Work",
+        "work.title": "What we've built",
+        "cases.medilens.kind": "Mobile app · Android & iOS",
+        "cases.medilens.status": "Available on Google Play and the App Store",
+        "cases.medilens.body": "A medication scanner and reminder app. Point the camera at a medicine box and on-device text recognition identifies it among 98,000+ medicines in six languages, then builds the schedule and checks it for interactions — all offline.",
+        "cases.medilens.f1": "On-device OCR scanner",
+        "cases.medilens.f2": "98,000+ medicines",
+        "cases.medilens.f3": "Exact local reminders",
+        "cases.medilens.f4": "Interaction checks",
+        "cases.medilens.f5": "6 languages",
+        "cases.medilens.f6": "No account, no cloud",
+        "cases.medilens.site": "Website",
+        "cases.medilens.checker": "Free interaction checker",
+        "cases.pelerin.kind": "Children's game · iOS & web",
+        "cases.pelerin.status": "On the App Store and in your browser · Android coming soon",
+        "cases.pelerin.body": "A free Bible game for children aged 3–6 who cannot read yet. Sixty stories, from Creation to the Great Commission, are played step by step: the narrator tells the story and the child makes the gesture that moves it on, with the key verse spoken right when it comes true.",
+        "cases.pelerin.f1": "10 Bible stages",
+        "cases.pelerin.f2": "60 stories, played step by step",
+        "cases.pelerin.f3": "Fully voiced, no reading needed",
+        "cases.pelerin.f4": "Romanian & English",
+        "cases.pelerin.f5": "No ads, no purchases, no data collected",
+        "cases.pelerin.f6": "Parental break after 30 minutes",
+        "cases.pelerin.play": "Play in your browser",
+        "cases.ici.kind": "Website & mobile app · client work",
+        "cases.ici.status": "Live on the web · Android & iOS apps coming soon",
+        "cases.ici.body": "The website and app we designed and built for an association that offers free Christian counseling, mentoring and coaching. People read the Bible with highlights and private notes, follow the verse of the day and meditation plans, send prayer requests to a mentor and support the association online.",
+        "cases.ici.f1": "Bible reader in 3 translations",
+        "cases.ici.f2": "Verse of the day & meditation plans",
+        "cases.ici.f3": "Prayer requests to a mentor",
+        "cases.ici.f4": "Push reminders",
+        "cases.ici.f5": "Encrypted private notes",
+        "cases.ici.f6": "Romanian & English",
+        "cases.ici.visit": "Visit the website",
+        "cases.smile.kind": "Website · client work",
+        "cases.smile.status": "Live at smilevillage.ro",
+        "cases.smile.body": "The website we designed and built for Dr. Roxana Dancea's dental practice in Traian Vuia, Timiș. A fast single page that presents the practice and its services, with a photo gallery, an interactive map and a secure form for appointment requests.",
+        "cases.smile.f1": "Dental practice website",
+        "cases.smile.f2": "Photo gallery",
+        "cases.smile.f3": "Interactive map",
+        "cases.smile.f4": "Secure contact form",
+        "cases.smile.f5": "Fast & lightweight",
+        "cases.smile.f6": "Responsive on every screen",
+        "cases.smile.visit": "Visit smilevillage.ro",
+        "studio.label": "Studio",
+        "studio.title": "Small on purpose",
+        "studio.body": "SoftLight Apps is an independent studio. We make a few things and look after them: apps that respect the people using them, and websites for small businesses and associations that need to be found, trusted and contacted.",
+        "studio.p1t": "Privacy first",
+        "studio.p1d": "Your data stays on your device. No accounts unless a feature truly needs one.",
+        "studio.p2t": "Works offline",
+        "studio.p2d": "Databases, reminders and stories ship with the app, so they work without a signal.",
+        "studio.p3t": "Android, iOS & web",
+        "studio.p3d": "One product, built natively for each place people will use it.",
+        "contact.label": "Contact",
+        "contact.title": "Have a project, a question or a bug to report?",
+        "contact.body": "Tell us what you need. Every message is read by the people who build the apps.",
+        "footer.tagline": "Made with care, in soft light.",
+        "footer.top": "Back to top",
         "theme.toDark": "Switch to dark theme",
         "theme.toLight": "Switch to light theme"
       },
       ro: {
-        "meta.title": "SoftLight Apps — Aplicații mobile create cu grijă",
-        "meta.description": "SoftLight Apps este un studio independent de aplicații mobile, care creează aplicații frumos proiectate, cu confidențialitatea pe primul loc, pentru Android și iOS.",
-        "header.contact": "Contact",
+        "meta.title": "SoftLight Apps — Studio independent de aplicații",
+        "meta.description": "SoftLight Apps este un studio independent care construiește aplicații pentru Android, iOS și web, cu confidențialitatea pe primul loc și funcționare offline.",
+        "nav.work": "Proiecte",
+        "nav.studio": "Studio",
+        "nav.contact": "Contact",
         "header.openMenu": "Deschide meniul",
         "header.closeMenu": "Închide meniul",
-        "hero.eyebrow": "Studio independent de aplicații",
-        "hero.title1": "Aplicații gândite atent,",
-        "hero.title2": "create cu grijă.",
-        "hero.body": "SoftLight Apps este un studio independent care creează aplicații mobile frumos proiectate, cu confidențialitatea pe primul loc, pentru Android și iOS — simple de folosit, funcționale offline și care îți lasă controlul asupra datelor tale.",
-        "hero.ctaApps": "Vezi proiectele noastre",
-        "hero.ctaContact": "Contactează-ne",
-        "hero.trust1": "Confidențialitate pe primul loc",
-        "hero.trust2": "Funcționează offline",
-        "hero.trust3": "Android și iOS",
-        "about.eyebrow": "Despre noi",
-        "about.title": "Cine suntem",
-        "about.body": "SoftLight Apps este un studio independent de aplicații mobile, concentrat pe crearea de aplicații frumos proiectate, care pun confidențialitatea pe primul loc, pentru Android și iOS. Construim instrumente simple de folosit, care funcționează offline și îți oferă control deplin asupra datelor tale. De asemenea, proiectăm și construim site-uri web rapide și moderne pentru mici afaceri.",
-        "apps.eyebrow": "Proiectele noastre",
-        "apps.title": "Ce am construit",
-        "apps.medilens.badge": "Disponibilă pe Android și iOS",
-        "apps.medilens.body": "MediLens este o aplicație de scanare a medicamentelor și mementouri, pentru Android și iPhone, care folosește tehnologie OCR avansată pentru a identifica instantaneu medicamentele după etichetă. Cu suport pentru 6 limbi și o bază de date de peste 98.000 de medicamente, MediLens te ajută să îți gestionezi tratamentul în siguranță și cu încredere — complet offline.",
-        "apps.medilens.f1": "📷 Scaner OCR de medicamente",
-        "apps.medilens.f2": "💊 Peste 98.000 de medicamente",
-        "apps.medilens.f3": "⏰ Mementouri inteligente",
-        "apps.medilens.f4": "🌍 6 limbi",
-        "apps.medilens.f5": "🔒 Confidențialitate pe primul loc",
-        "apps.medilens.f6": "📴 Funcționează offline",
-        "apps.medilens.cta": "Descarcă de pe Google Play",
-        "apps.medilens.ctaAppStore": "Descarcă din App Store",
-        "apps.medilens.ctaWeb": "Vizitează site-ul MediLens",
-        "apps.medilens.tryChecker": "Încearcă gratuit verificatorul de interacțiuni medicamentoase în browser →",
-        "apps.miculpelerin.badge": "În App Store și în browser · în curând pe Android",
-        "apps.miculpelerin.body": "Micul Pelerin este un joc biblic gratuit pentru copiii de 3–6 ani care încă nu știu să citească. Șaizeci de întâmplări din Biblie, de la Creație până la Marea Trimitere, jucate pas cu pas: naratorul spune povestea, iar copilul face gestul care o duce mai departe — cu imagini, sunete, o voce caldă și versetul-cheie rostit chiar când se împlinește.",
-        "apps.miculpelerin.f1": "📖 10 etape biblice",
-        "apps.miculpelerin.f2": "👆 60 de întâmplări jucate pas cu pas",
-        "apps.miculpelerin.f3": "🗣️ Nu trebuie să știi să citești — totul e vorbit",
-        "apps.miculpelerin.f4": "🌍 Română și engleză",
-        "apps.miculpelerin.f5": "🚫 Fără reclame, fără cumpărături, fără date colectate",
-        "apps.miculpelerin.f6": "⏰ Pauză parentală după 30 de minute",
-        "apps.miculpelerin.cta": "Joacă în browser",
-        "apps.miculpelerin.ctaAppStore": "Descarcă din App Store",
-        "apps.ici.badge": "Online pe web · aplicația vine în curând pe Google Play și App Store",
-        "apps.ici.body": "Site-ul și aplicația mobilă pe care le-am proiectat și construit pentru asociația Împreună Cucerim Înălțimi, care oferă gratuit consiliere, mentorare și coaching creștin. Oamenii pot citi Biblia cu evidențieri și notițe private, pot urmări versetul zilei și planurile de meditare biblică, pot trimite cereri de rugăciune unui mentor și pot sprijini asociația online.",
-        "apps.ici.f1": "📖 Biblia în 3 traduceri",
-        "apps.ici.f2": "🗓️ Versetul zilei și planuri de meditare",
-        "apps.ici.f3": "🙏 Cereri de rugăciune către un mentor",
-        "apps.ici.f4": "🔔 Notificări push",
-        "apps.ici.f5": "🔒 Notițe private criptate",
-        "apps.ici.f6": "🌍 Română și engleză",
-        "apps.ici.cta": "Vizitează impreunacuceriminaltimi.com",
-        "apps.smilevillage.badge": "Online la smilevillage.ro",
-        "apps.smilevillage.body": "SmileVillage este site-ul de prezentare pe care l-am proiectat și construit pentru cabinetul stomatologic al dr. Roxana Dancea din Traian Vuia, Timiș. Un site rapid, de tip single-page, care prezintă cabinetul și serviciile sale, cu galerie foto, hartă interactivă și un formular de contact securizat pentru cereri de programare.",
-        "apps.smilevillage.f1": "🦷 Site pentru cabinet stomatologic",
-        "apps.smilevillage.f2": "🖼️ Galerie foto",
-        "apps.smilevillage.f3": "🗺️ Hartă interactivă",
-        "apps.smilevillage.f4": "✉️ Formular de contact securizat",
-        "apps.smilevillage.f5": "⚡ Rapid și optimizat",
-        "apps.smilevillage.f6": "📱 Design responsive",
-        "apps.smilevillage.cta": "Vizitează smilevillage.ro",
-        "contact.eyebrow": "Contact",
-        "contact.title": "Scrie-ne",
-        "contact.body": "Ai o întrebare, o sugestie sau ai nevoie de ajutor? Ne-ar face plăcere să te auzim.",
-        "footer.apps": "Proiectele noastre",
-        "footer.tagline": "Construim aplicații mobile atente, care fac viața de zi cu zi mai ușoară.",
+        "hero.kicker": "Studio independent de aplicații · Android, iOS și web",
+        "hero.title": "Software pentru dulapul cu medicamente, povestea de seară, rugăciunea de dimineață și dentistul din sat.",
+        "hero.lede": "Proiectăm și construim aplicații care pun confidențialitatea pe primul loc, funcționează offline și îți păstrează datele pe telefon — plus site-uri rapide și discrete pentru oamenii din jurul lor.",
+        "hero.ctaWork": "Vezi proiectele",
+        "hero.ctaContact": "Scrie-ne",
+        "hero.objectsLabel": "Proiecte",
+        "hero.capMedilens": "scaner de medicamente",
+        "hero.capPelerin": "joc biblic pentru 3–6 ani",
+        "hero.capIci": "site și aplicație de consiliere",
+        "hero.capSmile": "site de cabinet stomatologic",
+        "work.label": "Proiecte",
+        "work.title": "Ce am construit",
+        "cases.medilens.kind": "Aplicație mobilă · Android și iOS",
+        "cases.medilens.status": "Disponibilă pe Google Play și în App Store",
+        "cases.medilens.body": "O aplicație de scanare a medicamentelor și mementouri. Îndrepți camera spre cutie, iar recunoașterea textului direct pe telefon identifică medicamentul dintre peste 98.000, în șase limbi, apoi construiește programul și verifică interacțiunile — totul offline.",
+        "cases.medilens.f1": "Scaner OCR pe dispozitiv",
+        "cases.medilens.f2": "Peste 98.000 de medicamente",
+        "cases.medilens.f3": "Mementouri locale exacte",
+        "cases.medilens.f4": "Verificarea interacțiunilor",
+        "cases.medilens.f5": "6 limbi",
+        "cases.medilens.f6": "Fără cont, fără cloud",
+        "cases.medilens.site": "Site",
+        "cases.medilens.checker": "Verificator gratuit de interacțiuni",
+        "cases.pelerin.kind": "Joc pentru copii · iOS și web",
+        "cases.pelerin.status": "În App Store și în browser · în curând pe Android",
+        "cases.pelerin.body": "Un joc biblic gratuit pentru copiii de 3–6 ani care încă nu știu să citească. Șaizeci de întâmplări, de la Creație până la Marea Trimitere, jucate pas cu pas: naratorul spune povestea, iar copilul face gestul care o duce mai departe, cu versetul-cheie rostit chiar când se împlinește.",
+        "cases.pelerin.f1": "10 etape biblice",
+        "cases.pelerin.f2": "60 de întâmplări, jucate pas cu pas",
+        "cases.pelerin.f3": "Totul e vorbit, nu trebuie citit",
+        "cases.pelerin.f4": "Română și engleză",
+        "cases.pelerin.f5": "Fără reclame, cumpărături sau date colectate",
+        "cases.pelerin.f6": "Pauză parentală după 30 de minute",
+        "cases.pelerin.play": "Joacă în browser",
+        "cases.ici.kind": "Site și aplicație mobilă · proiect pentru client",
+        "cases.ici.status": "Online pe web · aplicațiile Android și iOS vin în curând",
+        "cases.ici.body": "Site-ul și aplicația pe care le-am proiectat și construit pentru o asociație care oferă gratuit consiliere, mentorare și coaching creștin. Oamenii citesc Biblia cu evidențieri și notițe private, urmăresc versetul zilei și planurile de meditare, trimit cereri de rugăciune unui mentor și sprijină asociația online.",
+        "cases.ici.f1": "Biblia în 3 traduceri",
+        "cases.ici.f2": "Versetul zilei și planuri de meditare",
+        "cases.ici.f3": "Cereri de rugăciune către un mentor",
+        "cases.ici.f4": "Notificări push",
+        "cases.ici.f5": "Notițe private criptate",
+        "cases.ici.f6": "Română și engleză",
+        "cases.ici.visit": "Vizitează site-ul",
+        "cases.smile.kind": "Site · proiect pentru client",
+        "cases.smile.status": "Online la smilevillage.ro",
+        "cases.smile.body": "Site-ul pe care l-am proiectat și construit pentru cabinetul stomatologic al dr. Roxana Dancea din Traian Vuia, Timiș. O pagină rapidă care prezintă cabinetul și serviciile lui, cu galerie foto, hartă interactivă și un formular securizat pentru programări.",
+        "cases.smile.f1": "Site pentru cabinet stomatologic",
+        "cases.smile.f2": "Galerie foto",
+        "cases.smile.f3": "Hartă interactivă",
+        "cases.smile.f4": "Formular de contact securizat",
+        "cases.smile.f5": "Rapid și ușor",
+        "cases.smile.f6": "Arată bine pe orice ecran",
+        "cases.smile.visit": "Vizitează smilevillage.ro",
+        "studio.label": "Studio",
+        "studio.title": "Mic, intenționat",
+        "studio.body": "SoftLight Apps este un studio independent. Facem puține lucruri și avem grijă de ele: aplicații care îi respectă pe cei care le folosesc și site-uri pentru mici afaceri și asociații care au nevoie să fie găsite, să inspire încredere și să poată fi contactate.",
+        "studio.p1t": "Confidențialitate pe primul loc",
+        "studio.p1d": "Datele tale rămân pe dispozitivul tău. Fără conturi, decât dacă o funcție chiar are nevoie de unul.",
+        "studio.p2t": "Funcționează offline",
+        "studio.p2d": "Bazele de date, mementourile și poveștile vin odată cu aplicația, așa că merg și fără semnal.",
+        "studio.p3t": "Android, iOS și web",
+        "studio.p3d": "Un singur produs, construit nativ pentru fiecare loc în care va fi folosit.",
+        "contact.label": "Contact",
+        "contact.title": "Ai un proiect, o întrebare sau o eroare de semnalat?",
+        "contact.body": "Spune-ne de ce ai nevoie. Fiecare mesaj e citit de cei care construiesc aplicațiile.",
+        "footer.tagline": "Făcut cu grijă, în lumină blândă.",
+        "footer.top": "Înapoi sus",
         "theme.toDark": "Comută la tema întunecată",
         "theme.toLight": "Comută la tema luminoasă"
       }
     };
 
     var currentLang = "en";
-    /* Grabbed before language detection runs — applyLang() calls
-       updateThemeLabel() and updateNavLabel(), which need these already set. */
     var themeToggle = document.getElementById("theme-toggle");
     var siteHeader = document.querySelector(".site-header");
     var navToggle = document.getElementById("nav-toggle");
@@ -492,6 +438,10 @@
         var key = el.getAttribute("data-i18n");
         if (dict[key]) el.textContent = dict[key];
       });
+      document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n-aria");
+        if (dict[key]) el.setAttribute("aria-label", dict[key]);
+      });
       document.querySelectorAll(".lang-switch button").forEach(function (btn) {
         btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
       });
@@ -502,46 +452,39 @@
     document.querySelectorAll(".lang-switch button").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var lang = btn.getAttribute("data-lang");
-        try { localStorage.setItem("lang", lang); } catch (e) { /* private mode */ }
+        try { localStorage.setItem("lang", lang); } catch (e) {}
         applyLang(lang);
       });
     });
 
     (function initLang() {
       var saved = null;
-      try { saved = localStorage.getItem("lang"); } catch (e) { /* private mode */ }
+      try { saved = localStorage.getItem("lang"); } catch (e) {}
       if (saved === "en" || saved === "ro") { applyLang(saved); return; }
-
       var browserRo = (navigator.languages || [navigator.language || ""]).some(function (l) {
         return /^ro\b/i.test(l);
       });
       if (browserRo) { applyLang("ro"); return; }
-
-      // No explicit choice and a non-Romanian browser: ask where the visitor is.
       fetch("https://api.country.is/")
         .then(function (res) { return res.json(); })
-        .then(function (data) {
-          if (data && data.country === "RO") applyLang("ro");
-        })
-        .catch(function () { /* offline or blocked — stay in English */ });
+        .then(function (data) { if (data && data.country === "RO") applyLang("ro"); })
+        .catch(function () {});
     })();
 
-    /* ─── Theme toggle ─── */
     function updateThemeLabel() {
       var dark = document.documentElement.getAttribute("data-theme") === "dark";
       themeToggle.setAttribute("aria-label", I18N[currentLang][dark ? "theme.toLight" : "theme.toDark"]);
+      var themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) themeColor.setAttribute("content", dark ? "#0E0D18" : "#ECEBF1");
     }
 
     themeToggle.addEventListener("click", function () {
       var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      try { localStorage.setItem("theme", next); } catch (e) { /* private mode */ }
+      try { localStorage.setItem("theme", next); } catch (e) {}
       updateThemeLabel();
     });
 
-    updateThemeLabel();
-
-    /* ─── Mobile menu (hamburger) ─── */
     function updateNavLabel() {
       var open = siteHeader.classList.contains("menu-open");
       navToggle.setAttribute("aria-label", I18N[currentLang][open ? "header.closeMenu" : "header.openMenu"]);
@@ -556,13 +499,57 @@
     navToggle.addEventListener("click", function () {
       setMenu(!siteHeader.classList.contains("menu-open"));
     });
-    // Navigating from the menu (Contact) should also close it
-    document.querySelector(".header-actions .btn-primary").addEventListener("click", function () {
-      setMenu(false);
+    document.querySelectorAll(".header-nav a").forEach(function (link) {
+      link.addEventListener("click", function () { setMenu(false); });
     });
 
+    updateThemeLabel();
     updateNavLabel();
     document.getElementById("footer-year").textContent = String(new Date().getFullYear());
+
+    document.querySelectorAll("img[src*='assets/layers/']").forEach(function (img) {
+      function markMissing() { img.classList.add("layer-missing"); }
+      if (img.complete && img.naturalWidth === 0) markMissing();
+      img.addEventListener("error", markMissing);
+    });
+
+    (function depth() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var hero = document.querySelector(".hero");
+      var plates = Array.prototype.slice.call(document.querySelectorAll(".plate"));
+      var pointer = { x: 0, y: 0 };
+      var queued = false;
+
+      function frame() {
+        queued = false;
+        hero.style.setProperty("--px", pointer.x.toFixed(3));
+        hero.style.setProperty("--py", pointer.y.toFixed(3));
+        hero.style.setProperty("--scroll", Math.min(window.scrollY / window.innerHeight, 1).toFixed(3));
+        var vh = window.innerHeight;
+        plates.forEach(function (plate) {
+          var box = plate.getBoundingClientRect();
+          if (box.bottom < 0 || box.top > vh) return;
+          var progress = (box.top + box.height / 2 - vh / 2) / vh;
+          plate.style.setProperty("--progress", progress.toFixed(3));
+        });
+      }
+
+      function queue() {
+        if (!queued) { queued = true; requestAnimationFrame(frame); }
+      }
+
+      if (window.matchMedia("(pointer: fine)").matches) {
+        hero.addEventListener("pointermove", function (event) {
+          pointer.x = event.clientX / window.innerWidth - 0.5;
+          pointer.y = event.clientY / window.innerHeight - 0.5;
+          queue();
+        });
+        hero.addEventListener("pointerleave", function () { pointer.x = 0; pointer.y = 0; queue(); });
+      }
+      window.addEventListener("scroll", queue, { passive: true });
+      window.addEventListener("resize", queue);
+      frame();
+    })();
   </script>
 
 </body>

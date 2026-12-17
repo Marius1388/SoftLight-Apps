@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 # Build and deploy medilens.softlightapps.com. Run from anywhere (Git Bash):
-#   VPS_IP=1.2.3.4 bash deploy/deploy-medilens.sh
+#   VPS_IP=1.2.3.4 bash deploy/deploy-medilens.sh   or   VPS=myserver bash deploy/deploy-medilens.sh
 set -euo pipefail
 
-: "${VPS_IP:?Set VPS_IP, e.g. VPS_IP=1.2.3.4 bash deploy/deploy-medilens.sh}"
-VPS="deploy@${VPS_IP}"
-APP="/c/projects/medilens-web"
+VPS="${VPS:-deploy@${VPS_IP:?Set VPS or VPS_IP, e.g. VPS=myserver bash deploy/deploy-medilens.sh}}"
+APP="${MEDILENS_DIR:-$(cd "$(dirname "$0")/../.." && pwd)/medilens-web}"
 
 cd "$APP"
 echo "==> Building"
@@ -21,10 +20,12 @@ echo "==> Installing on server"
 ssh "$VPS" '
   set -e
   cd /srv/medilens
-  rm -rf dist
+  rm -rf dist.prev
+  [ -d dist ] && mv dist dist.prev
   tar xzf /tmp/medilens-deploy.tgz
   rm /tmp/medilens-deploy.tgz
   npm ci --omit=dev
+  if [ "$(id -u)" = 0 ]; then chown -R deploy:deploy /srv/medilens; fi
   sudo systemctl restart medilens
 '
 

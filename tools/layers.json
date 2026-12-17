@@ -1,0 +1,67 @@
+{
+  "outDir": "../assets/layers",
+  "cacheDir": ".layer-cache",
+  "style": "Photoreal 3D studio product render. Material language: frosted borosilicate glass with soft subsurface scattering, paired with matte unglazed porcelain in warm white and small accents of deep indigo #16142A. Lighting: one very large diffused overhead softbox plus a single warm amber rim light (#F5A25D) from the right that leaves gentle caustics inside the glass. Camera: 85mm lens, slight three-quarter top-down view, crisp focus on the object. Calm, precise, premium, editorial. Not cartoonish, not neon, no sci-fi glow, no sparkles, no floating particles, no text, no logos.",
+  "layers": [
+    {
+      "id": "obj-studio",
+      "matte": true,
+      "aspect": "1:1",
+      "width": 900,
+      "prompt": "A small sculptural table lamp: a frosted glass sphere resting in a shallow porcelain cradle, glowing softly from within with warm amber light that spills onto the porcelain."
+    },
+    {
+      "id": "obj-medilens",
+      "matte": true,
+      "aspect": "1:1",
+      "width": 900,
+      "styleRef": "obj-studio",
+      "prompt": "One oversized medicine capsule lying at a slight diagonal: one half matte white porcelain, the other half clear teal-tinted glass (#15696C). Inside the glass half sits a precise camera lens with concentric aperture rings, as if the capsule can see."
+    },
+    {
+      "id": "obj-pelerin",
+      "matte": true,
+      "aspect": "1:1",
+      "width": 900,
+      "styleRef": "obj-studio",
+      "prompt": "A small collectible figurine of the little pilgrim boy from the reference: wide-brimmed tan hat with a red band, short brown hair, rosy cheeks, gentle smile, blue tunic tied with a yellow sash, brown backpack, brown trousers and boots, holding a wooden walking staff, mid-stride. Sculpted in smooth matte porcelain and hand-painted in the reference's soft colors, standing on a thin round frosted glass base. Friendly and childlike in design, but rendered with the same premium studio materials and lighting.",
+      "reference": {
+        "path": "references/miculpelerin-icon.png",
+        "note": "Reference image above: the Micul Pelerin game logo. Recreate this exact character as a 3D object; keep his proportions, outfit and colors, drop the landscape."
+      }
+    },
+    {
+      "id": "obj-ici",
+      "matte": true,
+      "aspect": "1:1",
+      "width": 900,
+      "prompt": "The mountain emblem from the reference turned into a 3D sculpture: three jagged peaks with the central one clearly tallest, carved with the same snow ridges and crevices as the logo, cut from one thick slab of frosted glass seen slightly from the front so the silhouette reads like the logo. It stands on a thin, gently curved band of matte warm-white porcelain that sweeps under the peaks like the arc beneath the mountains in the logo. No bowl, no dish, no lamp base. The warm amber light catches the central summit. No letters or words anywhere.",
+      "reference": {
+        "path": "references/ici-official-logo.jpeg",
+        "note": "Reference image above: the official Împreună Cucerim Înălțimi logo. Use only its mountain emblem (ignore all lettering) and keep its silhouette faithful."
+      }
+    },
+    {
+      "id": "obj-smilevillage",
+      "matte": true,
+      "aspect": "1:1",
+      "width": 900,
+      "styleRef": "obj-studio",
+      "prompt": "A single molar tooth sculpted in glossy white porcelain, standing on a thin round frosted glass plinth. A soft amber highlight runs across the crown of the tooth."
+    },
+    {
+      "id": "cove-light",
+      "aspect": "16:9",
+      "width": 2400,
+      "styleRef": "obj-studio",
+      "prompt": "An empty seamless photography studio infinity cove. Cool lavender-gray walls (#ECEBF1) curve smoothly into the floor with no visible seam. A large diffused window light from the upper right lays a soft warm amber pool of light on the floor right of center and a gentle tonal gradient on the wall. Completely empty: no objects, no people, no text. Wide composition with calm negative space."
+    },
+    {
+      "id": "cove-dark",
+      "aspect": "16:9",
+      "width": 2400,
+      "styleRef": "obj-studio",
+      "prompt": "An empty seamless photography studio infinity cove at night. Deep indigo-black walls (#0E0D18) curve smoothly into the floor with no visible seam. A single soft warm amber pool of light (#F5A25D) glows on the floor right of center, with a faint cool lavender rim light tracing the curve of the cove. Completely empty: no objects, no people, no text. Wide composition, mostly dark, calm."
+    }
+  ]
+}
